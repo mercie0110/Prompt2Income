@@ -127,6 +127,23 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--mute);borde
 .slide .txt p{margin:0 auto}
 @media(min-width:760px){.slide{grid-template-columns:1fr 290px;text-align:left;justify-items:start;align-items:center;min-height:540px;padding:40px 64px}.slide .txt{order:1}.slide .media{order:2;justify-self:center;width:290px}.slide .txt p{margin:0}.slide h3{font-size:1.7rem}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1927912278380859');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1927912278380859&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -140,7 +157,7 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--mute);borde
   <h1 style="margin-top:16px">Your Creativity Can Become a Skill People Pay For.</h1>
   <p class="sub">Learn to create stunning realistic AI images and cinematic videos — and discover how to turn that skill into income.</p>
   <div class="price"><s>₦30,000</s><b>₦15,000</b></div>
-  <a class="btn cta" href="#">GET STARTED FOR ₦15,000</a>
+  <a class="btn cta" href="#">REGISTER NOW FOR ₦15,000</a>
   <p class="note">Limited offer: First 30 buyers only.</p>
  </div>
  <div class="vis" aria-label="Examples of AI portrait and AI video creation">
@@ -273,7 +290,7 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--mute);borde
  <p style="font:700 clamp(1.4rem,5vw,2rem)/1.25 Poppins,sans-serif;margin:16px 0 0">After the first 30 registrations, the price goes back to ₦30,000.</p>
  
  <div class="price"><s>₦30,000</s><b>₦15,000</b></div>
- <a class="btn cta" href="#">GET STARTED FOR ₦15,000</a>
+ <a class="btn cta" href="#">REGISTER NOW FOR ₦15,000</a>
  <p class="note">50% OFF for the first 30 students only.</p>
 </div>
 </section>
@@ -282,7 +299,7 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--mute);borde
 
 <div class="sticky" role="complementary" aria-label="Offer">
  <div>First 30 students<b>₦15,000</b></div>
- <a class="btn cta" href="#">GET STARTED</a>
+ <a class="btn cta" href="#">REGISTER NOW</a>
 </div>
 
 <script>
@@ -296,6 +313,10 @@ var PAYMENT_URL = "https://nestuge.com/ygyrz1xqs";
 document.querySelectorAll("a.cta").forEach(function(a){
   if(PAYMENT_URL){a.href=PAYMENT_URL;a.rel="noopener"}
   else{a.href="#offer";a.addEventListener("click",function(e){if(!PAYMENT_URL){e.preventDefault();document.getElementById("offer").scrollIntoView({behavior:"smooth"})}})}
+  /* Meta Pixel: report InitiateCheckout when a buy button is clicked */
+  a.addEventListener("click",function(){
+    try{if(window.fbq){fbq("track","InitiateCheckout",{value:15000,currency:"NGN",content_name:"PROMPT 2 INCOME"})}}catch(err){}
+  });
 });
 (function(){
   var t=document.getElementById("track"),s=t.children,d=document.getElementById("dots"),i=0,timer;
